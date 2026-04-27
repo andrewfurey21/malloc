@@ -3,7 +3,6 @@
 A few single-threaded allocator implementations.
 
 - [x] arena
-- [ ] stack
 - [ ] pool
 - [ ] free list
 - [ ] buddy

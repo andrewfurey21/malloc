@@ -31,6 +31,7 @@ inline void *arena_alloc(arena_allocator *arena, u64 num_bytes) {
 }
 
 inline arena_allocator *arena_setup(u64 reserve_bytes, u64 alignment) {
+  panic_if(alignment & (alignment - 1), __func__, "alignment not power of 2.");
   void *const reserved_address_space =
     mmap(0, reserve_bytes, PROT_NONE, MAP_ANON | MAP_PRIVATE, -1, 0);
   PANIC_IF(reserved_address_space == NULL);
@@ -55,6 +56,7 @@ inline void arena_release(arena_allocator *arena) {
 }
 
 inline void *arena_alloc_noalign(arena_allocator *arena, u64 num_bytes) {
+
   const u64 leftover = arena->_capacity - arena->_position;
   if (leftover < num_bytes) {
     const u64 new_committed_bytes =
