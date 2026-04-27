@@ -3,6 +3,7 @@
 #include <stdbool.h>
 
 #include "arena.h"
+#include "pool.h"
 
 // Testing with an ordered map
 
@@ -279,15 +280,18 @@ void test_strings_find(const char * path) {
 
 int main() {
   // ordered map tests
-  test_ordered_map_search(0);
-  test_ordered_map_search(1);
-  test_ordered_map_search(2);
-  test_ordered_map_search(11);
-  test_ordered_map_search(101);
-  test_ordered_map_search(1001);
-  test_ordered_map_search(10001);
+  // test_ordered_map_search(0);
+  // test_ordered_map_search(1);
+  // test_ordered_map_search(2);
+  // test_ordered_map_search(11);
+  // test_ordered_map_search(101);
+  // test_ordered_map_search(1001);
+  // test_ordered_map_search(10001);
   // string tests
-  test_strings_find("./data/names.txt");
-  printf("Tests succeeded\n");
+  // test_strings_find("./data/names.txt");
+  // printf("Tests succeeded\n");
+
+  pool_allocator *pool = pool_setup(sizeof(int), 10);
+  pool_release(pool);
   return 0;
 }

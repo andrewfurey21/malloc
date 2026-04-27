@@ -40,8 +40,6 @@ inline arena_allocator *arena_setup(u64 reserve_bytes, u64 alignment) {
     mprotect(reserved_address_space, getpagesize(), PROT_READ | PROT_WRITE);
   PANIC_IF(err != 0);
 
-  u8 *memory = (u8*)reserved_address_space + sizeof(arena_allocator) + 32;
-
   arena_allocator *arena = (arena_allocator *)reserved_address_space;
   arena->_reserved = reserve_bytes;
   arena->_capacity = getpagesize();
